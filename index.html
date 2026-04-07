@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل حذف الحساب | Delete Account Guide</title>
+    <meta name="description"
+        content="دليل خطوة بخطوة لكيفية حذف حسابك من تطبيق فزعة - Step-by-step guide on how to delete your account from Fazha app.">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav>
+        <a href="#" class="logo">فزعة FAZHA</a>
+        <div class="lang-switch">
+            <button onclick="toggleLang()" id="langBtn" class="contact-btn"
+                style="margin:0; padding: 0.5rem 1rem; font-size: 0.9rem;">EN</button>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1 id="heroTitle">دليل حذف الحساب</h1>
+        <p id="heroDesc">نحن هنا لمساعدتكم. إذا قررتم مغادرة منصتنا، يرجى اتباع الخطوات البسيطة التالية لحذف حسابكم
+            نهائياً.</p>
+    </section>
+
+    <main class="steps-container">
+        <!-- Step 1 -->
+        <article class="step-card">
+            <div class="step-content">
+                <div class="step-number">1</div>
+                <h3 id="step1Title">الذهاب إلى تبويب الحساب</h3>
+                <p id="step1Desc">من القائمة السفلية في الشاشة الرئيسية، اضغط على أيقونة "الحساب" للوصول إلى ملفك الشخصي
+                    وإعداداتك.</p>
+            </div>
+            <div class="step-image">
+                <img src="img/setp_1.png" alt="الخطوة الأولى: تبويب الحساب" id="img1">
+            </div>
+        </article>
+
+        <!-- Step 2 -->
+        <article class="step-card">
+            <div class="step-content">
+                <div class="step-number">2</div>
+                <h3 id="step2Title">اختيار حذف الحساب</h3>
+                <p id="step2Desc">في قائمة الإعدادات، ابحث عن خيار "حذف الحساب" الموجود في أسفل القائمة كما هو موضح
+                    باللون الأحمر.</p>
+            </div>
+            <div class="step-image">
+                <img src="img/setp_2.png" alt="الخطوة الثانية: اختيار حذف الحساب" id="img2">
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <!-- <div class="footer-content">
+            <h2 id="footerTitle">هل تحتاج لمزيد من المساعدة؟</h2>
+            <p id="footerDesc">فريق الدعم الفني لدينا متاح دائماً للإجابة على استفساراتكم.</p>
+            <a href="mailto:support@fazha.app" class="contact-btn">تواصل معنا</a>
+        </div> -->
+        <p style="margin-top: 2rem; opacity: 0.5; font-size: 0.8rem;">&copy; 2026 Fazha. All rights reserved.</p>
+    </footer>
+
+    <script>
+        let currentLang = 'ar';
+        const content = {
+            ar: {
+                heroTitle: "دليل حذف الحساب",
+                heroDesc: "نحن هنا لمساعدتكم. إذا قررتم مغادرة منصتنا، يرجى اتباع الخطوات البسيطة التالية لحذف حسابكم نهائياً.",
+                step1Title: "الذهاب إلى تبويب الحساب",
+                step1Desc: "من القائمة السفلية في الشاشة الرئيسية، اضغط على أيقونة \"الحساب\" للوصول إلى ملفك الشخصي وإعداداتك.",
+                step2Title: "اختيار حذف الحساب",
+                step2Desc: "في قائمة الإعدادات، ابحث عن خيار \"حذف الحساب\" الموجود في أسفل القائمة كما هو موضح باللون الأحمر.",
+                footerTitle: "هل تحتاج لمزيد من المساعدة؟",
+                footerDesc: "فريق الدعم الفني لدينا متاح دائماً للإجابة على استفساراتكم.",
+                btn: "EN",
+                dir: "rtl"
+            },
+            en: {
+                heroTitle: "Delete Account Guide",
+                heroDesc: "We are here to help. If you decide to leave our platform, please follow these simple steps to permanently delete your account.",
+                step1Title: "Go to Account Tab",
+                step1Desc: "From the bottom menu on the home screen, tap the 'Account' icon to access your profile and settings.",
+                step2Title: "Select Delete Account",
+                step2Desc: "In the settings list, look for the 'Delete Account' option located at the bottom as shown in red.",
+                footerTitle: "Need More Help?",
+                footerDesc: "Our support team is always available to answer your questions.",
+                btn: "AR",
+                dir: "ltr"
+            }
+        };
+
+        function toggleLang() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            const data = content[currentLang];
+
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = data.dir;
+            document.body.style.direction = data.dir;
+
+            document.getElementById('heroTitle').innerText = data.heroTitle;
+            document.getElementById('heroDesc').innerText = data.heroDesc;
+            document.getElementById('step1Title').innerText = data.step1Title;
+            document.getElementById('step1Desc').innerText = data.step1Desc;
+            document.getElementById('step2Title').innerText = data.step2Title;
+            document.getElementById('step2Desc').innerText = data.step2Desc;
+            document.getElementById('footerTitle').innerText = data.footerTitle;
+            document.getElementById('footerDesc').innerText = data.footerDesc;
+            document.getElementById('langBtn').innerText = data.btn;
+        }
+    </script>
+</body>
+
+</html>

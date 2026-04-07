@@ -1,0 +1,232 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Tajawal:wght@400;700;900&display=swap');
+
+:root {
+  --primary: #102C57;
+  --secondary: #FEFAF6;
+  --accent: #EB455F;
+  --text-dark: #1A1A1A;
+  --text-light: #666666;
+  --bg-gradient: linear-gradient(135deg, #102C57 0%, #1A4D94 100%);
+  --card-bg: rgba(255, 255, 255, 0.9);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', 'Tajawal', sans-serif;
+  background-color: var(--secondary);
+  color: var(--text-dark);
+  line-height: 1.6;
+  overflow-x: hidden;
+  direction: rtl; /* Default to Arabic */
+}
+
+/* Typography Extensions */
+h1, h2, h3 {
+  font-weight: 900;
+  color: var(--primary);
+}
+
+/* Navigation */
+nav {
+  padding: 1.5rem 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  background: rgba(254, 250, 246, 0.8);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  border-bottom: 1px solid rgba(16, 44, 87, 0.1);
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+/* Hero Section */
+.hero {
+  background: var(--bg-gradient);
+  color: white;
+  padding: 6rem 5% 4rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero h1 {
+  color: white;
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  margin-bottom: 1.5rem;
+  animation: fadeInDown 0.8s ease-out;
+}
+
+.hero p {
+  font-size: 1.25rem;
+  max-width: 800px;
+  margin: 0 auto;
+  opacity: 0.9;
+  animation: fadeInUp 0.8s ease-out 0.2s backwards;
+}
+
+/* Steps Section */
+.steps-container {
+  max-width: 1200px;
+  margin: -3rem auto 4rem;
+  padding: 0 5%;
+  position: relative;
+  z-index: 10;
+}
+
+.step-card {
+  background: var(--card-bg);
+  border-radius: 24px;
+  padding: 2.5rem;
+  margin-bottom: 3rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  transition: var(--transition);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  animation: slideIn 0.8s ease-out backwards;
+}
+
+.step-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.step-card:nth-child(even) {
+  flex-direction: row-reverse;
+}
+
+.step-content {
+  flex: 1;
+}
+
+.step-number {
+  background: var(--primary);
+  color: white;
+  width: 50px;
+  height: 50px;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 900;
+  margin-bottom: 1.5rem;
+}
+
+.step-content h3 {
+  font-size: 1.75rem;
+  margin-bottom: 1rem;
+}
+
+.step-content p {
+  color: var(--text-light);
+  font-size: 1.1rem;
+}
+
+.step-image {
+  flex: 1;
+  max-width: 400px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  transition: var(--transition);
+}
+
+.step-image img {
+  width: 100%;
+  display: block;
+  transform: scale(1.01);
+  transition: transform 0.5s ease;
+}
+
+.step-card:hover .step-image img {
+  transform: scale(1.05);
+}
+
+/* Footer */
+footer {
+  background: #f1f1f1;
+  padding: 4rem 5%;
+  text-align: center;
+  border-top: 1px solid #ddd;
+}
+
+.footer-content {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.contact-btn {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 1rem 2rem;
+  background: var(--primary);
+  color: white;
+  text-decoration: none;
+  border-radius: 12px;
+  font-weight: 700;
+  transition: var(--transition);
+}
+
+.contact-btn:hover {
+  background: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* Animations */
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Mobile Responsive */
+@media (max-width: 968px) {
+  .step-card, .step-card:nth-child(even) {
+    flex-direction: column;
+    text-align: center;
+    gap: 2rem;
+  }
+  
+  .step-number {
+    margin: 0 auto 1.5rem;
+  }
+  
+  .step-image {
+    max-width: 100%;
+  }
+
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+}
+
+/* RTL Adjustments */
+[dir="rtl"] .logo {
+  letter-spacing: 0;
+}
